@@ -34,6 +34,8 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: dom, mbstring, curl, json
           coverage: none
+      - name: Allow Laravel 10 and 11, which carry published advisories, to install
+        run: composer config audit.block-insecure false
       - name: Pin the Laravel version under test
         run: |
           composer require "laravel/framework:^${{ matrix.laravel }}.0" --no-interaction --no-update
