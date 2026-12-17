@@ -5,6 +5,50 @@ All notable changes to `verteil-wrapper` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.3] - 2026-10-06
+
+### Fixed
+- Passenger names, free text and credentials are sent unchanged; the input sanitiser no longer alters payload values.
+
+## [4.0.2] - 2026-10-05
+
+### Added
+- `send()` returns raw response bodies for endpoints without a typed parser.
+
+### Fixed
+- `OrderCancel::create()` cancellations work again.
+
+## [4.0.1] - 2026-10-05
+
+### Fixed
+- `orderCreate`, `orderCancel`, `orderChange` and `orderChangeNotif` are no longer retried after a dropped connection or timeout, so an order can never be created twice. Reads are retried as before.
+
+## [4.0.0] - 2026-10-05
+
+### Added
+- Laravel 11 and 12 support alongside Laravel 10.
+- Replaceable HTTP client factory, so fakes and traffic recording can be plugged in (see `tests/FakeVerteil.php`).
+- First automated test suite (Orchestra Testbench): request building, retry policy, rate limiting, robustness, input integrity, raw and cancel calls.
+
+### Changed
+- A rate-limited call now returns a 429 with the retry time instead of crashing.
+- A rejected token is renewed once, not indefinitely.
+- Token, response cache, rate limits and office ID are kept per account, so several Verteil accounts can share one application.
+- Health check fixed.
+
+### Removed
+- Laravel 8 and 9 support.
+
+## [3.0.0] and [3.0.1] - 2025-03-28 and 2025-04-23
+
+### Changed
+- Request and response adjustments. Detailed notes were not kept for these releases.
+
+## [2.0.5] to [2.0.9] - 2025-02-17 to 2025-03-28
+
+### Changed
+- Incremental request-builder and parser fixes. Detailed notes were not kept for these releases.
+
 ## [2.0.4] - 2024-12-24
 
 ### Added

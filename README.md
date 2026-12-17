@@ -1,5 +1,9 @@
 # Verteil NDC API Laravel Wrapper
 
+[![tests](https://github.com/santosdave/verteil-wrapper/actions/workflows/tests.yml/badge.svg)](https://github.com/santosdave/verteil-wrapper/actions/workflows/tests.yml)
+[![Latest Version](https://img.shields.io/packagist/v/santosdave/verteil-wrapper.svg)](https://packagist.org/packages/santosdave/verteil-wrapper)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE.md)
+
 A Laravel package for easy integration with the Verteil NDC API for airline bookings, searches, and management. This package provides a robust interface for interacting with Verteil's NDC API, including comprehensive error handling, rate limiting, caching, and monitoring capabilities.
 
 ## Features
@@ -1005,15 +1009,6 @@ php artisan verteil:cache:flush
 php artisan verteil:cache:flush airShopping
 ```
 
-### Events
-
-The package dispatches several events that you can listen for:
-
-- ApiRequestEvent
-- ApiResponseEvent
-- ApiErrorEvent
-- TokenRefreshEvent
-
 ## Testing
 
 Run the test suite:
@@ -1062,7 +1057,7 @@ return [
 
 ## Contributing
 
-Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details. Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Security
 
