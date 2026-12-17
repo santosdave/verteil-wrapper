@@ -38,7 +38,7 @@ jobs:
         run: composer config audit.block-insecure false
       - name: Pin the Laravel version under test
         run: |
-          composer require "laravel/framework:^${{ matrix.laravel }}.0" --no-interaction --no-update
+          composer require --dev "laravel/framework:^${{ matrix.laravel }}.0" --no-interaction --no-update
           composer require --dev "orchestra/testbench:^${{ matrix.testbench }}.0" --no-interaction --no-update
       - run: composer update --prefer-dist --no-interaction --no-progress
       - run: vendor/bin/phpunit
